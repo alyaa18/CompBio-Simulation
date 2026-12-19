@@ -1,14 +1,24 @@
-# OWNER: PERSON 2  (makes `pip install git+https://...` work; Person 2 completes it)
+
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "evolutionary-simulator"
-version = "0.1.0"
-description = "Evolutionary (population-genetic) simulator"
+version = "1.0.0"
+description = "Evolutionary (population-genetic) simulator: Wright-Fisher, demes demography, alleles"
+readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy", "matplotlib", "demes>=0.2", "pyyaml"]
 
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+simulation = "simulation.cli:main"
+
 [tool.setuptools]
 packages = ["simulation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
