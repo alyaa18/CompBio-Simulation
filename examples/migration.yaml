@@ -1,4 +1,23 @@
-# ##############################################################
-# ##  OWNER : PERSON 2   |   FILE : examples/migration.yaml
-# ##############################################################
-# PLACEHOLDER - will contain: demes file: continuous migration + one pulse.
+description: two populations with continuous migration and one pulse
+time_units: generations
+demes:
+  - name: ancestral
+    epochs:
+      - start_size: 500
+        end_time: 60
+  - name: pop1
+    ancestors: [ancestral]
+    epochs:
+      - start_size: 500
+  - name: pop2
+    ancestors: [ancestral]
+    epochs:
+      - start_size: 500
+migrations:
+  - demes: [pop1, pop2]
+    rate: 0.01
+pulses:
+  - sources: [pop1]
+    dest: pop2
+    time: 20
+    proportions: [0.2]
