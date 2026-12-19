@@ -1,10 +1,7 @@
-# ############################################################
-# ##  OWNER : PERSON 1                                      ##
-# ##  FILE  : simulation/__init__.py                        ##
-# ############################################################
-"""
-PERSON 1 - PLACEHOLDER (implementation comes in a later commit).
+# ##############################################################
+# ##  OWNER : PERSON 1                                        ##
+# ##  FILE  : simulation/__init__.py                          ##
+# ##############################################################
+"""Evolutionary simulator: Wright-Fisher drift, demography, alleles, selection, mutation."""
 
-Will contain: Package marker and version number.
-Connects to: nothing (imported by Python)
-"""
+__version__ = "1.0.0"
