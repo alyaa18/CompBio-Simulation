@@ -8,7 +8,7 @@ Wright–Fisher drift in a population of fixed size, demography from [demes](htt
 ## Install
 
 ```
-pip install git+https://<host>/<user>/<repo>.git
+pip install git+https://github.com/alyaa18/CompBio-Simulation.git
 ```
 (Python 3.9+. Replace the URL with the address of this repository.)
 
