@@ -19,7 +19,7 @@ import csv
 
 import numpy as np
 
-TOLERANCE = 1e-12
+TOLERANCE = 1e-12   # a frequency is considered 0 if <= TOLERANCE, and 1 if >= 1 - TOLERANCE
 
 
 def make_result(freqs, sizes, populations, alleles, events, seed, model):

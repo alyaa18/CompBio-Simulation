@@ -39,8 +39,8 @@ def sampling_step(freqs, N, rng):
     from the current frequencies, so the allele counts follow a multinomial
     distribution:   counts ~ Multinomial(N, freqs),   new freq = counts / N
     """
-    freqs = freqs / freqs.sum()          # guard against tiny rounding errors
-    counts = rng.multinomial(N, freqs)
+    freqs = freqs / freqs.sum()          # normalize in case of rounding errors
+    counts = rng.multinomial(N, freqs)      
     return counts / N
 
 
