@@ -1,4 +1,29 @@
 # ##############################################################
-# ##  OWNER : PERSON 3   |   FILE : examples/alleles.yaml
+# ##  OWNER : PERSON 3   |   FILE : examples/alleles.yaml     ##
 # ##############################################################
-# PLACEHOLDER - will contain: allele file: names, start time, population, selection, mutation.
+# Alleles for examples/migration.yaml (needs populations pop1 and pop2).
+#   wild_type : the reference allele (selection coefficient 0)
+#   start_time: generations AGO when the allele appears (omit = at the start)
+#   population: where it appears (omit = first population that exists then)
+#   frequency : frequency at introduction (omit = one copy, 1/N)
+#   selection : s > 0 beneficial, s = 0 neutral, s < 0 deleterious
+# Selection coefficients: see "References" in documentation.md
+#   A: s = +0.05 (strong benefit, e.g. lactase persistence; Bersaglieri et al. 2004)
+#   B: s = -0.01 (mildly deleterious; Eyre-Walker et al. 2006)
+# Write small rates as 1.0e-4 or 0.0001 (not 1e-4).
+wild_type: WT
+alleles:
+  A:
+    start_time: 50
+    population: pop1
+    frequency: 0.05
+    selection: 0.05
+  B:
+    start_time: 40
+    population: pop2
+    frequency: 0.05
+    selection: -0.01
+mutation:
+  - {from: WT, to: A, rate: 1.0e-4}
+  - {from: A, to: WT, rate: 1.0e-4}
+  - {from: WT, to: B, rate: 1.0e-3}
