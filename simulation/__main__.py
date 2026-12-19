@@ -1,10 +1,9 @@
-# ############################################################
-# ##  OWNER : PERSON 3                                      ##
-# ##  FILE  : simulation/__main__.py                        ##
-# ############################################################
-"""
-PERSON 3 - PLACEHOLDER (implementation comes in a later commit).
+# ##############################################################
+# ##  OWNER : PERSON 3                                        ##
+# ##  FILE  : simulation/__main__.py                          ##
+# ##############################################################
+"""PERSON 3 - lets you run the simulator with:  python -m simulation ..."""
 
-Will contain: Lets you run  python -m simulation ...
-Connects to: cli.py
-"""
+from simulation.cli import main
+
+main()
