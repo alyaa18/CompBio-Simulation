@@ -14,6 +14,12 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[test]"
 ```
 
+### Install directly from Codeberg (recommended)
+
+```bash
+pip install git+https://codeberg.org/Gehad1230026/CompBio-Simulation.git
+```
+
 ## How to run
 
 Every run prints a fixation / loss report and writes two files into the output folder (default `results/`):
