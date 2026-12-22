@@ -17,6 +17,7 @@ Main entry points:
 """
 
 import math
+import warnings
 
 import demes
 
@@ -47,7 +48,15 @@ class Demography:
             raise ValueError(
                 f"generations ({generations}) is smaller than the oldest event in "
                 f"the demes file ({oldest}); use at least {oldest}")
+        if generations < 1:
+            raise ValueError("generations must be at least 1")
         self.generations = int(generations)       # G: the simulation starts at t = G
+
+        for deme in graph.demes:
+            if _t(deme.start_time) <= _t(deme.end_time):
+                raise ValueError(f"population {deme.name} lasts less than one generation")
+        if any(e.selfing_rate or e.cloning_rate for d in graph.demes for e in d.epochs):
+            warnings.warn("selfing_rate and cloning_rate are not simulated and are ignored")
 
     # ---------- what exists at time t ----------------------------------
     def alive(self, t):

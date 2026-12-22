@@ -30,13 +30,22 @@ def apply_continuous(state, rates):
 
 
 def parent_frequencies(demography, state, t):
+    """Frequencies of the parents of generation t-1, for every population alive then.
 
-    state = apply_pulses(state, demography.pulses_at(t))
-    state = apply_continuous(state, demography.migrations_at(t - 1))
+    1. pulses into populations that already exist (state is at time t)
+    2. new populations (split / merge / branch) mix their ancestors
+    3. pulses into those new populations
+    4. continuous migration between all populations alive at t-1
+    """
+    pulses = demography.pulses_at(t)
+    state = apply_pulses(state, [p for p in pulses if p[1] in state])
     parents = {}
     for name in demography.alive(t - 1):
         if name in state:                                   # existed already
             parents[name] = state[name]
-        else:                                               # new: split or merge
+        else:                                               # new population
             parents[name] = inherit(state, demography.ancestors(name))
-    return parents
+    new_pulses = [p for p in pulses if p[1] not in state]
+    parents = apply_pulses({**state, **parents}, new_pulses)
+    parents = {name: parents[name] for name in demography.alive(t - 1)}
+    return apply_continuous(parents, demography.migrations_at(t - 1))
