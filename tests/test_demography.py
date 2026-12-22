@@ -109,3 +109,27 @@ def test_every_example_demes_file_loads():
         d = load_demography(path)
         assert d.alive(d.generations)             
         assert d.alive(0)                         
+
+
+def test_pulse_into_a_population_born_at_the_same_time(tmp_path):
+    f = tmp_path / "p.yaml"
+    f.write_text("time_units: generations\ndemes:\n"
+                 "  - {name: x, epochs: [{start_size: 100}]}\n"
+                 "  - {name: y, epochs: [{start_size: 100}]}\n"
+                 "  - {name: c, ancestors: [y], start_time: 10, epochs: [{start_size: 100}]}\n"
+                 "pulses: [{sources: [x], dest: c, time: 10, proportions: [0.5]}]\n")
+    state = {"x": np.array([0.0, 1.0]), "y": np.array([1.0, 0.0])}
+    parents = parent_frequencies(load_demography(f), state, 10)
+    assert np.allclose(parents["c"], [0.5, 0.5])
+
+
+def test_migration_acts_in_the_first_generation_of_a_new_population(tmp_path):
+    f = tmp_path / "m.yaml"
+    f.write_text("time_units: generations\ndemes:\n"
+                 "  - {name: x, epochs: [{start_size: 100}]}\n"
+                 "  - {name: y, epochs: [{start_size: 100}]}\n"
+                 "  - {name: c, ancestors: [y], start_time: 10, epochs: [{start_size: 100}]}\n"
+                 "migrations: [{source: x, dest: c, rate: 0.2}]\n")
+    state = {"x": np.array([0.0, 1.0]), "y": np.array([1.0, 0.0])}
+    parents = parent_frequencies(load_demography(f), state, 10)
+    assert np.allclose(parents["c"], [0.8, 0.2])
