@@ -70,7 +70,7 @@ def main(argv=None):
                        else default_alleles(args.p0, args.s))
             alleles.describe()
             result = run_demes(demography, alleles, args.replicates, seed)
-    except (ValueError, OSError) as error:
+    except Exception as error:                  # bad input file or option
         sys.exit(f"error: {error}")
 
     print_report(result)
@@ -80,7 +80,6 @@ def main(argv=None):
     plot_result(result, plot_file)
     save_csv(result, csv_file)
     print(f"Saved {plot_file} and {csv_file}")
-    return result
 
 
 if __name__ == "__main__":

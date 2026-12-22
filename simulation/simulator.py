@@ -29,6 +29,8 @@ def run_demes(demography, alleles, replicates=1, seed=None):
     alleles    : AlleleSet (alleles.py)
     Returns a Result dictionary (see results.make_result).
     """
+    if replicates < 1:
+        raise ValueError("replicates must be at least 1")
     G = demography.generations
     alleles.validate(demography)
     alleles.mutation_matrix()                    # fail early if the rates are invalid

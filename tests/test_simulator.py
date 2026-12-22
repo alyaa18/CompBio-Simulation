@@ -156,3 +156,15 @@ def test_cli_demes_end_to_end(tmp_path):
 def test_cli_reports_clear_error_for_bad_file(tmp_path):
     with pytest.raises(SystemExit):
         main(["demes", str(tmp_path / "missing.yaml"), "--out", str(tmp_path)])
+
+
+@pytest.mark.parametrize("spec", ["{frequency: 1.5}", "{selection: -2}", "{selektion: 0.1}"])
+def test_cli_rejects_bad_allele_settings(tmp_path, spec):
+    f = tmp_path / "a.yaml"
+    f.write_text("alleles:\n  A: " + spec + "\n")
+    with pytest.raises(SystemExit, match="error"):
+        main(["demes", path("constant.yaml"), "--alleles", str(f), "--out", str(tmp_path)])
+
+
+def test_cli_returns_nothing_so_the_installed_command_exits_cleanly(tmp_path):
+    assert main(["fixed", "--generations", "5", "--out", str(tmp_path)]) is None
