@@ -14,7 +14,12 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[test]"
 ```
 
-### Install directly from Codeberg (recommended)
+### Install directly from github (recommended)
+
+```bash
+pip install git+https://github.com/alyaa18/CompBio-Simulation.git
+```
+### The project can also be installed directly from codeberg
 
 ```bash
 pip install git+https://codeberg.org/Gehad1230026/CompBio-Simulation.git

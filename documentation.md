@@ -25,6 +25,8 @@ The project can also be installed directly from its Git repository:
 ```
 pip install git+https://github.com/alyaa18/CompBio-Simulation.git
 ```
+The project can also be installed directly from codeberg
+pip install git+https://codeberg.org/Gehad1230026/CompBio-Simulation.git
 
 The `examples/` folder is not installed by pip: clone the repository and run the example commands from the project folder.
 
