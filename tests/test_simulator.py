@@ -1,8 +1,8 @@
 # ##############################################################
-# ##  OWNER : PERSON 3                                        ##
+# ##  ##
 # ##  FILE  : tests/test_simulator.py                         ##
 # ##############################################################
-"""PERSON 3 - tests for alleles.py, simulator.py and cli.py (integration).  Run: pytest"""
+"""tests for alleles.py, simulator.py and cli.py (integration).  Run: pytest"""
 
 import os
 

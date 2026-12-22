@@ -1,17 +1,17 @@
 # ##############################################################
-# ##  OWNER : PERSON 3                                        ##
+# ##                                                         ##
 # ##  FILE  : simulation/simulator.py                         ##
 # ##############################################################
 """
-PERSON 3 - The main simulation loop (integrates Person 1 + Person 2 + Person 3).
+The main simulation loop integrates demography, allele behavior, and Wright-Fisher dynamics.
 
 For every replicate, for every generation, for every population:
 
-   1. parents  = migration.parent_frequencies(...)    Person 2: pulses, migration, splits, merges
-   2. p = selection_step(parents, s)                  Person 1: natural selection
-   3. p = mutation_step(p, M)                         Person 3: mutation
-   4. p = sampling_step(p, N, rng)                    Person 1: genetic drift (N from the demography)
-   5. alleles.introduce(...)                          Person 3: new alleles appear at their start time
+   1. parents  = migration.parent_frequencies(...)    pulses, migration, splits, merges
+   2. p = selection_step(parents, s)                  natural selection
+   3. p = mutation_step(p, M)                         mutation
+   4. p = sampling_step(p, N, rng)                    genetic drift (N from the demography)
+   5. alleles.introduce(...)                          new alleles appear at their start time
 """
 
 import numpy as np
@@ -58,14 +58,14 @@ def run_demes(demography, alleles, replicates=1, seed=None):
 
         for g in range(1, G + 1):
             t = G - g + 1                                    # time of the parents
-            parents = parent_frequencies(demography, state, t)            # Person 2
-            M = alleles.mutation_matrix(alleles.available(t, G))          # Person 3
+            parents = parent_frequencies(demography, state, t)
+            M = alleles.mutation_matrix(alleles.available(t, G))
             state = {}
             for name, p in parents.items():
-                p = selection_step(p, alleles.selection)                  # Person 1
-                p = mutation_step(p, M)                                   # Person 3
-                state[name] = sampling_step(p, demography.int_size(name, t - 1), rng)  # Person 1
-            alleles.introduce(state, t - 1, demography)                   # Person 3
+                p = selection_step(p, alleles.selection)
+                p = mutation_step(p, M)
+                state[name] = sampling_step(p, demography.int_size(name, t - 1), rng)
+            alleles.introduce(state, t - 1, demography)
             _record(freqs, r, g, state, populations)
 
     events = [(G - t, text) for t, text in demography.events() if 0 <= t <= G]

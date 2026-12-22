@@ -1,5 +1,5 @@
 # ##############################################################
-# ##  OWNER : PERSON 3   |   FILE : examples/alleles.yaml     ##
+# ##  |   FILE : examples/alleles.yaml     ##
 # ##############################################################
 # Alleles for examples/migration.yaml (needs populations pop1 and pop2).
 #   wild_type : the reference allele (selection coefficient 0)

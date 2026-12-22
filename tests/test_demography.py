@@ -1,5 +1,5 @@
 
-"""PERSON 2 - tests for demography.py and migration.py.  Run: pytest"""
+"""tests for demography.py and migration.py.  Run: pytest"""
 
 import glob
 import os

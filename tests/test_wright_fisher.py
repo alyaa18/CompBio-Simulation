@@ -1,8 +1,8 @@
 # ############################################################
-# ##  OWNER : PERSON 1                                      ##
+# ##  ##
 # ##  FILE  : tests/test_wright_fisher.py                   ##
 # ############################################################
-"""PERSON 1 - tests for wright_fisher.py, results.py and plotting.py.  Run: pytest"""
+"""tests for wright_fisher.py, results.py and plotting.py.  Run: pytest"""
 
 import numpy as np
 

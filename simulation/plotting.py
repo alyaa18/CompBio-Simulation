@@ -1,9 +1,9 @@
 # ##############################################################
-# ##  OWNER : PERSON 1                                        ##
+# ##  ##
 # ##  FILE  : simulation/plotting.py                          ##
 # ##############################################################
 """
-PERSON 1 - Plot allele frequencies across generations and populations.
+Plot allele frequencies across generations and populations.
 
 One panel per population. Thin lines = individual replicates,
 thick line = mean over replicates, one colour per allele.

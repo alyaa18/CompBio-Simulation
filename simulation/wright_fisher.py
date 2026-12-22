@@ -1,9 +1,9 @@
 # ##############################################################
-# ##  OWNER : PERSON 1                                        ##
+# ##  ##
 # ##  FILE  : simulation/wright_fisher.py                     ##
 # ##############################################################
 """
-PERSON 1 - Wright-Fisher model: genetic drift, selection, fixed population size.
+Wright-Fisher model: genetic drift, selection, fixed population size.
 
 Three small building blocks (used by everybody):
   selection_step(freqs, s)   -> frequencies after natural selection

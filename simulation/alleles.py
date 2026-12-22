@@ -1,9 +1,9 @@
 # ##############################################################
-# ##  OWNER : PERSON 3                                        ##
+# ##  ##
 # ##  FILE  : simulation/alleles.py                           ##
 # ##############################################################
 """
-PERSON 3 - Multiple alleles: introduction time/place, mutation, selection settings.
+Multiple alleles: introduction time/place, mutation, selection settings.
 
 Allele index 0 is always the WILD TYPE (selection coefficient 0).
 Every other allele has a name, a selection coefficient s, and an introduction:

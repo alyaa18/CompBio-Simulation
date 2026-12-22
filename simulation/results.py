@@ -1,9 +1,9 @@
 # ##############################################################
-# ##  OWNER : PERSON 1                                        ##
+# ##  ##
 # ##  FILE  : simulation/results.py                           ##
 # ##############################################################
 """
-PERSON 1 - The Result dictionary, fixation / loss detection, text report, CSV.
+The Result dictionary, fixation / loss detection, text report, CSV.
 
 A Result is a plain dictionary shared by ALL simulators and output functions:
   "freqs"       : numpy array (replicates, generations+1, populations, alleles)

@@ -1,9 +1,9 @@
 # ##############################################################
-# ##  OWNER : PERSON 3                                        ##
+# ##  ##
 # ##  FILE  : simulation/cli.py                               ##
 # ##############################################################
 """
-PERSON 3 - Command-line interface.
+Command-line interface.
 
   python -m simulation fixed --N 100 --p0 0.5 --generations 500 --replicates 20 --seed 42
   python -m simulation demes examples/migration.yaml --alleles examples/alleles.yaml --seed 42

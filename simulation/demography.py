@@ -1,6 +1,6 @@
 
 """
-PERSON 2 - Demography: read a demes file and answer "what exists at time t?".
+Demography: read a demes file and answer "what exists at time t?".
 
 Time convention (same as the demes format): times are "generations AGO".
 Larger number = further in the past, 0 = the present.
