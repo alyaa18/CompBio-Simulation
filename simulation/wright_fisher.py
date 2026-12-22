@@ -63,6 +63,9 @@ def run_fixed(N, p0, generations, replicates=1, seed=None, s=0.0):
     if not 0.0 <= p0 <= 1.0:
         raise ValueError("p0 must be between 0 and 1")
 
+    if not s > -1.0:
+        raise ValueError("s must be greater than -1")
+
     rng = np.random.default_rng(seed)
     selection = np.array([0.0, s])                       # [wild type, A]
     freqs = np.zeros((replicates, generations + 1, 1, 2))
