@@ -6,7 +6,14 @@ Wright–Fisher drift in a population of fixed size, demography from [demes](htt
 
 ## Setup
 
-Requires Python 3.9 or newer. From the repository folder:
+Requires Python 3.9 or newer and Git.
+
+Get the code (needed for the `examples/` and `tests/` folders):
+
+```
+git clone https://github.com/alyaa18/CompBio-Simulation.git
+cd CompBio-Simulation
+```
 
 ```
 python -m venv .venv

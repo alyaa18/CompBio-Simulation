@@ -6,7 +6,14 @@ Evolutionary simulator (Python package `simulation`). Sections 1-9 describe inst
 
 ## 1. Installation
 
-Requires Python 3.9 or newer. From the project folder (the one containing `pyproject.toml`):
+Requires Python 3.9 or newer and Git.
+
+Get the code (needed for the `examples/` and `tests/` folders):
+
+```
+git clone https://github.com/alyaa18/CompBio-Simulation.git
+cd CompBio-Simulation
+```
 
 ```
 python -m venv .venv
@@ -25,8 +32,12 @@ The project can also be installed directly from its Git repository:
 ```
 pip install git+https://github.com/alyaa18/CompBio-Simulation.git
 ```
-The project can also be installed directly from codeberg
+
+The project can also be installed directly from Codeberg:
+
+```
 pip install git+https://codeberg.org/Gehad1230026/CompBio-Simulation.git
+```
 
 The `examples/` folder is not installed by pip: clone the repository and run the example commands from the project folder.
 
@@ -155,6 +166,8 @@ so beneficial alleles (`s > 0`) are sampled at higher frequency than neutral one
 
 The command `python -m simulation demes FILE.yaml` reads a file in the standard [demes format](https://popsim-consortium.github.io/demes-spec-docs/main/introduction.html) (parsed with the `demes` library) and simulates the demography it describes.
 
+**Population sizes.** The model is haploid: a demes `start_size` / `end_size` of N means N individuals carrying one gene copy each. For a diploid interpretation (as in tools such as msprime), double the sizes in the file. `selfing_rate` and `cloning_rate` are not simulated (a warning is shown).
+
 **Time.** As in demes, times are *generations ago*: larger = older, 0 = present. A population exists for `end_time <= t < start_time`. The simulation starts at the oldest finite time in the file (the oldest split, epoch change, migration or pulse), or at `--generations` if you give a larger number (the oldest population is then simulated for longer). If the file contains no finite time, 100 generations are simulated. Files in other time units are converted to generations.
 
 **Epochs.** Each epoch of a population has a start size and an end size.
@@ -189,7 +202,7 @@ p_d' = (1 − Σ_i a_i) · p_d + Σ_i a_i · p_source_i
 ```
 Code: `apply_pulses`.
 
-**Order within one generation.** pulses → continuous migration → inheritance by new populations → selection → mutation → sampling → introduction of new alleles. `parent_frequencies` in `simulation/migration.py` returns the parents' frequencies for all populations of the next generation.
+**Order within one generation.** pulses → inheritance by new populations (then any pulse into them) → continuous migration → selection → mutation → sampling → introduction of new alleles. `parent_frequencies` in `simulation/migration.py` returns the parents' frequencies for all populations of the next generation.
 
 ## 7. Multiple alleles, introduction and mutation
 
@@ -237,4 +250,4 @@ python -m simulation fixed --seed 7 --out b      # a/frequencies.csv is identica
 ```
 pytest
 ```
-The tests (38) cover: selection ordering and exact values, sampling, neutral fixation probability ≈ initial frequency, seed reproducibility, constant / exponential sizes, split and merge inheritance, continuous migration and pulse formulas, every example demes file, allele loading and validation, mutation matrix, allele introduction time and place, mutation creating a new allele at the expected rate, and both command-line commands end to end.
+The tests (44) cover: selection ordering and exact values, sampling, neutral fixation probability ≈ initial frequency, seed reproducibility, constant / exponential sizes, split and merge inheritance, continuous migration and pulse formulas, every example demes file, allele loading and validation, mutation matrix, allele introduction time and place, mutation creating a new allele at the expected rate, and both command-line commands end to end.
