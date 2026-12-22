@@ -80,7 +80,6 @@ def main(argv=None):
     plot_result(result, plot_file)
     save_csv(result, csv_file)
     print(f"Saved {plot_file} and {csv_file}")
-    return result
 
 
 if __name__ == "__main__":
