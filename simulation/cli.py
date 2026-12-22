@@ -70,7 +70,7 @@ def main(argv=None):
                        else default_alleles(args.p0, args.s))
             alleles.describe()
             result = run_demes(demography, alleles, args.replicates, seed)
-    except (ValueError, OSError) as error:
+    except Exception as error:                  # bad input file or option
         sys.exit(f"error: {error}")
 
     print_report(result)

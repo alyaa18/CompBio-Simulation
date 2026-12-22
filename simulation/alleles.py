@@ -71,6 +71,11 @@ class AlleleSet:
         G = demography.generations
         for intro in self.introductions:
             name = self.names[intro["allele"]]
+            f = intro["frequency"]
+            if f is not None and not 0.0 <= f <= 1.0:
+                raise ValueError(f"allele {name}: frequency must be between 0 and 1")
+            if not self.selection[intro["allele"]] > -1.0:
+                raise ValueError(f"allele {name}: selection must be greater than -1")
             time = G if intro["time"] is None else int(intro["time"])
             if not 0 <= time <= G:
                 raise ValueError(f"allele {name}: start_time {time} must be between 0 and {G}")
@@ -111,7 +116,7 @@ class AlleleSet:
         for i, name in enumerate(self.names):
             print(f"  {name}: selection coefficient s = {self.selection[i]}")
         for intro in self.introductions:
-            print(f"  {self.names[intro['allele']]} appears {intro['time'] or 'at the start'} "
+            print(f"  {self.names[intro['allele']]} appears {'at the start' if intro['time'] is None else intro['time']} "
                   f"in {intro['population'] or 'the first population'}")
         for i, j, rate in self.mutations:
             print(f"  mutation {self.names[i]} -> {self.names[j]}: rate {rate}")
@@ -129,8 +134,14 @@ def load_alleles(path):
     names = [str(data.get("wild_type", "WT"))]
     selection = [0.0]
     introductions = []
-    for name, spec in (data.get("alleles") or {}).items():
+    alleles = data.get("alleles") or {}
+    if not isinstance(alleles, dict):
+        raise ValueError("'alleles' must be a mapping of name: {settings}")
+    for name, spec in alleles.items():
         spec = spec or {}
+        unknown = set(spec) - {"start_time", "population", "frequency", "selection"}
+        if unknown:
+            raise ValueError(f"allele {name}: unknown setting(s) {sorted(unknown)}")
         names.append(str(name))
         selection.append(_number(spec.get("selection", 0.0)))
         frequency = spec.get("frequency")
